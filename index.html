@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李苑华 · 扭蛋交互简历</title>
+  <style>
+    :root {
+      --cream: #fffaf2;
+      --cream-2: #fff3e2;
+      --pink: #f7a8b8;
+      --pink-deep: #e87c95;
+      --pink-soft: #ffe4ea;
+      --green: #b9e3a8;
+      --green-deep: #78b86a;
+      --yellow: #ffe27a;
+      --yellow-deep: #eabf3c;
+      --ink: #3f2f24;
+      --ink-soft: #6d5748;
+      --line: #5b4334;
+      --white: #ffffff;
+      --shadow: 0 14px 36px rgba(109, 72, 52, 0.16);
+      --shadow-soft: 0 8px 20px rgba(109, 72, 52, 0.10);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --font-main: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      --font-round: "PingFang SC", "Yuanti SC", "Hiragino Maru Gothic ProN", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: var(--font-main);
+      background: #f8e8d8;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* P3 阳光房间背景 */
+    .room-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 242, 0.38), rgba(255, 238, 224, 0.55)),
+        url("./assets/p3-room-bg.jpg") center bottom / cover no-repeat,
+        radial-gradient(circle at 20% 20%, #fff7e9 0%, #f8e4d4 55%, #f2d3bf 100%);
+    }
+
+    .room-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255, 247, 214, 0.55), transparent 34%),
+        radial-gradient(circle at 18% 75%, rgba(185, 227, 168, 0.18), transparent 36%);
+      pointer-events: none;
+    }
+
+    .ambient-deco {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-deco span {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 0 rgba(91, 67, 52, 0.10);
+      animation: floaty 5s ease-in-out infinite;
+      font-size: 22px;
+      opacity: 0.85;
+    }
+
+    .ambient-deco span:nth-child(2n) { animation-delay: -2.2s; }
+    .ambient-deco span:nth-child(3n) { animation-delay: -3.4s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    button, a { font-family: inherit; }
+
+    /* 顶部导航 */
+    .topbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: rgba(255, 250, 242, 0.88);
+      border: 2px solid rgba(91, 67, 52, 0.16);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid var(--line);
+      background: var(--yellow);
+      overflow: hidden;
+      flex: none;
+      box-shadow: 0 3px 0 rgba(91, 67, 52, 0.18);
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--pink-soft);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      box-shadow: inset 0 0 0 1.5px rgba(232, 124, 149, 0.35);
+    }
+
+    .nav-cta {
+      border: 2px solid var(--line);
+      background: var(--pink);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(91, 67, 52, 0.16);
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: #ffb7c6;
+    }
+
+    .nav-cta:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(91, 67, 52, 0.16);
+    }
+
+    /* 主体容器 */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 首屏 hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+      align-items: center;
+      gap: 28px;
+      min-height: 560px;
+      padding: 18px 6px 12px;
+    }
+
+    .hero-copy {
+      padding: 8px 4px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 250, 242, 0.88);
+      border: 2px solid rgba(91, 67, 52, 0.16);
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      box-shadow: 0 0 0 3px rgba(185, 227, 168, 0.5);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-round);
+      font-size: clamp(42px, 6.2vw, 72px);
+      line-height: 1.08;
+      letter-spacing: 1px;
+      color: var(--ink);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.72);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1::after {
+      content: "";
+      display: block;
+      height: 12px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink) 0%, #ffd0da 55%, rgba(255, 208, 218, 0) 100%);
+      opacity: 0.85;
+      width: 92%;
+    }
+
+    .hero-sub {
+      margin: 20px 0 26px;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 520px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      border: 2.5px solid var(--line);
+      background: linear-gradient(180deg, #ffb2c3 0%, var(--pink) 100%);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 17px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 rgba(91, 67, 52, 0.20), 0 14px 26px rgba(232, 124, 149, 0.26);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(91, 67, 52, 0.20), 0 18px 30px rgba(232, 124, 149, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(91, 67, 52, 0.20);
+    }
+
+    .btn-primary .play-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.68);
+      border: 2px solid rgba(91, 67, 52, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      padding-left: 2px;
+    }
+
+    .btn-secondary {
+      border: 2px solid rgba(91, 67, 52, 0.28);
+      background: rgba(255, 250, 242, 0.84);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(91, 67, 52, 0.10);
+      transition: 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .hero-progress-chip {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 250, 242, 0.86);
+      border: 2px solid rgba(91, 67, 52, 0.14);
+      box-shadow: var(--shadow-soft);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .hero-progress-chip strong { color: var(--pink-deep); font-size: 16px; }
+
+    /* 扭蛋机区域 */
+    .machine-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+    }
+
+    .machine-glow {
+      position: absolute;
+      width: 82%;
+      height: 78%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 250, 235, 0.95) 0%, rgba(255, 224, 232, 0.55) 44%, transparent 72%);
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    .machine-frame {
+      position: relative;
+      z-index: 2;
+      width: min(470px, 92vw);
+      aspect-ratio: 1 / 1.04;
+      border-radius: 38px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 18px 22px rgba(91, 67, 52, 0.18));
+      background: transparent;
+    }
+
+    .machine-frame:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .machine-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* 裁掉 P1 底部 AI 生成乱码字样，保留机器主体 */
+      transform: scale(1.13) translateY(-1.5%);
+      transform-origin: center center;
+    }
+
+    .machine-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .machine-frame.is-fallback img { display: none; }
+    .machine-frame.is-fallback .machine-fallback { display: block; }
+
+    .machine-frame.shaking {
+      animation: machineShake 0.72s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes machineShake {
+      0%, 100% { transform: translate(0, 0) rotate(0); }
+      12% { transform: translate(-6px, 2px) rotate(-2.2deg); }
+      26% { transform: translate(6px, -3px) rotate(2.2deg); }
+      42% { transform: translate(-5px, 1px) rotate(-1.6deg); }
+      58% { transform: translate(5px, -1px) rotate(1.6deg); }
+      74% { transform: translate(-3px, 1px) rotate(-1deg); }
+      88% { transform: translate(2px, 0) rotate(0.6deg); }
+    }
+
+    .handle-hint {
+      position: absolute;
+      right: clamp(-4px, 1vw, 20px);
+      top: 42%;
+      z-index: 5;
+      background: var(--cream);
+      border: 2.5px solid var(--line);
+      border-radius: 18px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: 0 5px 0 rgba(91, 67, 52, 0.16);
+      animation: hintBounce 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .handle-hint::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: var(--cream);
+      border-left: 2.5px solid var(--line);
+      border-bottom: 2.5px solid var(--line);
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+
+    /* 掉落扭蛋动画层 */
+    .drop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drop-layer.active { display: flex; }
+
+    .dropping-egg {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid var(--line);
+      background: radial-gradient(circle at 34% 28%, #fff 0 12%, #dff3d4 13% 48%, #b9e3a8 49% 100%);
+      box-shadow: 0 16px 30px rgba(91, 67, 52, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      animation: dropEgg 0.82s cubic-bezier(.18,.88,.32,1.18) forwards;
+    }
+
+    @keyframes dropEgg {
+      0% { transform: translateY(-220px) scale(0.65) rotate(-14deg); opacity: 0; }
+      55% { transform: translateY(10px) scale(1.04) rotate(4deg); opacity: 1; }
+      78% { transform: translateY(-8px) scale(0.98) rotate(-2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+    }
+
+    /* 收藏柜 */
+    .collection-section {
+      margin-top: 12px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .cabinet {
+      background: rgba(255, 251, 245, 0.93);
+      border: 2.5px solid rgba(91, 67, 52, 0.18);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 22px 22px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .cabinet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cabinet-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-round);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .cabinet-title .mini-flower {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .cabinet-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .cabinet-meta strong {
+      color: var(--pink-deep);
+      font-size: 17px;
+    }
+
+    .eggs-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(96px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--pink) #f3e2d3;
+    }
+
+    .eggs-grid::-webkit-scrollbar { height: 9px; }
+    .eggs-grid::-webkit-scrollbar-track { background: #f3e2d3; border-radius: 999px; }
+    .eggs-grid::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 999px; border: 2px solid #f3e2d3; }
+
+    .slot {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      min-width: 96px;
+      position: relative;
+    }
+
+    .slot:focus-visible {
+      outline: 3px solid var(--pink-deep);
+      outline-offset: 4px;
+      border-radius: 18px;
+    }
+
+    .slot-egg {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      position: relative;
+      border: 2.5px solid rgba(91, 67, 52, 0.22);
+      background: #f6eee6;
+      box-shadow: 0 6px 12px rgba(91, 67, 52, 0.10);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.2s ease;
+      filter: grayscale(1) brightness(1.03) opacity(0.72);
+    }
+
+    .slot:hover .slot-egg {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .slot.collected .slot-egg {
+      filter: none;
+      border-color: var(--line);
+      box-shadow: 0 8px 0 rgba(232, 124, 149, 0.18), 0 12px 20px rgba(91, 67, 52, 0.16);
+      background: var(--pink-soft);
+    }
+
+    .slot-egg .sprite {
+      width: 100%;
+      height: 100%;
+      background-image: url("./assets/p2-eggs.png");
+      background-size: 300% 300%;
+      background-repeat: no-repeat;
+      display: block;
+    }
+
+    .slot-egg.is-fallback .sprite { display: none; }
+
+    .slot-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      background: radial-gradient(circle at 35% 28%, #fff 0 15%, #fff0f4 16% 52%, #f7c5d2 53% 100%);
+    }
+
+    .slot-egg.is-fallback .slot-fallback { display: flex; }
+
+    .slot-lock {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 2px 0 rgba(91, 67, 52, 0.15);
+    }
+
+    .slot.collected .slot-lock {
+      background: var(--green);
+      content: "✓";
+    }
+
+    .slot-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: #f6e9dc;
+      border: 1.5px solid rgba(91, 67, 52, 0.12);
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .slot.collected .slot-label {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border-color: rgba(232, 124, 149, 0.35);
+    }
+
+    .cabinet-progress-bar {
+      margin-top: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f1dfd0;
+      overflow: hidden;
+      border: 1.5px solid rgba(91, 67, 52, 0.10);
+    }
+
+    .cabinet-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green) 0%, var(--yellow) 48%, var(--pink) 100%);
+      border-radius: inherit;
+      transition: width 0.45s ease;
+    }
+
+    /* 龙宝提示区 / 数据图表区 */
+    .longbao-panel {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      background: rgba(255, 251, 245, 0.92);
+      border: 2.5px solid rgba(91, 67, 52, 0.16);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-round);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .stats-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stat-track {
+      height: 14px;
+      border-radius: 999px;
+      background: #f2e2d4;
+      border: 2px solid rgba(91, 67, 52, 0.14);
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green) 0%, var(--yellow) 62%, var(--pink) 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+
+    .longbao-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #fffaf0 0%, #fff1dd 100%);
+    }
+
+    .longbao-img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(91, 67, 52, 0.16));
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    /* 弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(63, 47, 36, 0.42);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(760px, 96vw);
+      max-height: min(86vh, 900px);
+      overflow: auto;
+      background: var(--cream);
+      border: 3px solid var(--line);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(44, 30, 20, 0.34);
+      position: relative;
+      animation: modalPop 0.28s cubic-bezier(.2,.9,.3,1.15);
+    }
+
+    @keyframes modalPop {
+      0% { transform: translateY(18px) scale(0.94); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-top-strip {
+      height: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--pink) 0 16px,
+        var(--cream) 16px 28px,
+        var(--green) 28px 44px,
+        var(--cream) 44px 56px
+      );
+      border-bottom: 2px solid var(--line);
+    }
+
+    .modal-inner {
+      padding: 22px 24px 24px;
+    }
+
+    .modal-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid var(--line);
+      background: var(--pink-soft);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(91, 67, 52, 0.16);
+      z-index: 3;
+    }
+
+    .modal-close:hover { background: var(--pink); }
+
+    .card-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-right: 44px;
+    }
+
+    .card-egg-mini {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--line);
+      flex: none;
+      background: var(--pink-soft);
+      box-shadow: 0 5px 0 rgba(232, 124, 149, 0.2);
+    }
+
+    .card-egg-mini .sprite {
+      width: 100%;
+      height: 100%;
+      background-image: url("./assets/p2-eggs.png");
+      background-size: 300% 300%;
+      background-repeat: no-repeat;
+    }
+
+    .card-egg-mini .slot-fallback {
+      display: flex;
+      font-size: 32px;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 28%, #fff 0 15%, #fff0f4 16% 52%, #f7c5d2 53% 100%);
+    }
+
+    .card-egg-mini.is-fallback .sprite { display: none; }
+
+    .card-title-wrap { min-width: 0; }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(232, 124, 149, 0.28);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-round);
+      font-size: clamp(22px, 3.4vw, 30px);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .card-subtitle {
+      margin: 5px 0 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .resume-block {
+      border: 2px solid rgba(91, 67, 52, 0.16);
+      background: #fffdf8;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-top: 12px;
+      box-shadow: 0 4px 0 rgba(91, 67, 52, 0.06);
+    }
+
+    .resume-block h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .resume-block h4 .dot-tag {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      flex: none;
+    }
+
+    .resume-block p, .resume-block li {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .resume-block ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .resume-block li + li { margin-top: 7px; }
+
+    .meta-line {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: #fff1dc;
+      border: 1.5px solid rgba(91, 67, 52, 0.16);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .pill.green { background: #eaf7e3; border-color: rgba(120, 184, 106, 0.35); }
+    .pill.pink { background: var(--pink-soft); border-color: rgba(232, 124, 149, 0.35); }
+    .pill.yellow { background: #fff6cf; border-color: rgba(234, 191, 60, 0.42); }
+
+    /* 实习/校园折叠 */
+    .fold-toggle {
+      margin-top: 12px;
+      width: 100%;
+      border: 2px solid var(--line);
+      background: linear-gradient(180deg, #fff7e8 0%, #ffe9cf 100%);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(91, 67, 52, 0.12);
+      transition: 0.18s ease;
+    }
+
+    .fold-toggle:hover { background: #fff1dc; }
+
+    .fold-toggle .chev {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 2px solid var(--line);
+      font-size: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .fold-toggle[aria-expanded="true"] .chev {
+      transform: rotate(180deg);
+    }
+
+    .fold-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+
+    .fold-body.open {
+      grid-template-rows: 1fr;
+    }
+
+    .fold-body-inner {
+      overflow: hidden;
+    }
+
+    .fold-content {
+      padding-top: 10px;
+    }
+
+    /* 个人名片 */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 150px;
+      height: 190px;
+      border-radius: 22px;
+      border: 3px solid var(--line);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 7px 0 rgba(232, 124, 149, 0.22);
+      position: relative;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-photo.is-fallback::after {
+      content: "苑华";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--pink-deep);
+      background: linear-gradient(180deg, #fff7ef, #ffe3ea);
+    }
+
+    .profile-name {
+      font-family: var(--font-round);
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 8px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .profile-contact {
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-btn {
+      border: 2px solid rgba(91, 67, 52, 0.22);
+      background: #fff9ef;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.16s ease;
+      text-align: left;
+    }
+
+    .contact-btn:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+    }
+
+    .contact-btn span.copy-hint {
+      font-size: 11px;
+      color: var(--pink-deep);
+      font-weight: 900;
+      flex: none;
+    }
+
+    /* 能力与奖项 */
+    .award-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .award-item {
+      background: #fff7e8;
+      border: 2px solid rgba(91, 67, 52, 0.14);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .award-item .medal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      font-size: 14px;
+    }
+
+    /* 时间线教育 */
+    .edu-timeline {
+      display: grid;
+      gap: 12px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .edu-timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(var(--green), var(--pink));
+    }
+
+    .edu-item {
+      position: relative;
+      background: #fff9f0;
+      border: 2px solid rgba(91, 67, 52, 0.14);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .edu-item::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 17px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+    }
+
+    /* 个人爱好统计卡 */
+    .hobby-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hobby-stat {
+      text-align: center;
+      background: linear-gradient(180deg, #fff8e8 0%, #ffeef2 100%);
+      border: 2px solid rgba(91, 67, 52, 0.16);
+      border-radius: 18px;
+      padding: 14px 8px;
+    }
+
+    .hobby-stat strong {
+      display: block;
+      font-family: var(--font-round);
+      font-size: 24px;
+      color: var(--pink-deep);
+      line-height: 1.1;
+    }
+
+    .hobby-stat span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    /* 完整简历弹窗 */
+    .full-resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 4px;
+    }
+
+    .full-resume-actions button {
+      border: 2px solid var(--line);
+      background: var(--cream);
+      border-radius: var(--radius-pill);
+      padding: 9px 15px;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(91, 67, 52, 0.12);
+    }
+
+    .full-resume-actions button.primary {
+      background: var(--pink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fffaf2;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.24s ease;
+      z-index: 200;
+      border: 2px solid rgba(255,255,255,0.18);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 响应式 */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 8px;
+      }
+
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-progress-chip { justify-content: center; }
+      .machine-stage { min-height: 420px; }
+      .longbao-panel { grid-template-columns: 1fr; }
+      .handle-hint { right: 0; top: 36%; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 10px; }
+      .brand-text { display: none; }
+      .nav-link { font-size: 12.5px; padding: 7px 9px; }
+      .nav-cta { font-size: 12.5px; padding: 7px 12px; }
+      .hero h1 { font-size: 42px; }
+      .machine-frame { width: min(360px, 92vw); }
+      .handle-hint { font-size: 11.5px; padding: 7px 10px; }
+      .cabinet { padding: 16px 14px 14px; }
+      .profile-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .profile-tags { justify-content: center; }
+      .award-grid { grid-template-columns: 1fr; }
+      .hobby-stats { grid-template-columns: 1fr; }
+      .modal-inner { padding: 18px 16px 20px; }
+      .stat-row { grid-template-columns: 92px minmax(0, 1fr) auto; font-size: 12px; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .room-bg, .ambient-deco, .topbar-wrap, .hero, .collection-section, .longbao-panel, .toast { display: none !important; }
+      .modal-backdrop { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      .modal-card { width: 100% !important; max-height: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
+      .modal-top-strip, .modal-close, .full-resume-actions { display: none !important; }
+      .fold-body { grid-template-rows: 1fr !important; }
+      .fold-body-inner { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- P3 阳光房间背景 -->
+  <div class="room-bg" aria-hidden="true"></div>
+  <div class="ambient-deco" aria-hidden="true">
+    <span style="left:6%;top:14%;">✦</span>
+    <span style="left:18%;top:48%;">♥</span>
+    <span style="left:8%;top:78%;">✿</span>
+    <span style="right:12%;top:20%;">✦</span>
+    <span style="right:6%;top:62%;">♥</span>
+    <span style="right:24%;top:84%;">✿</span>
+  </div>
+
+  <!-- 顶部导航 -->
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-avatar">
+          <img src="./assets/p4-longbao.png" alt="龙宝头像" onerror="this.style.display='none';this.parentElement.innerHTML='🐲';" />
+        </div>
+        <div class="brand-text">李苑华 · 扭蛋简历</div>
+      </div>
+      <nav class="nav-links" aria-label="主导航">
+        <button class="nav-link active" data-nav="draw">摇一摇</button>
+        <button class="nav-link" data-nav="collection">我的收藏柜</button>
+        <button class="nav-link" data-nav="full">完整简历</button>
+        <button class="nav-cta" data-action="contact">联系我</button>
+      </nav>
+    </header>
+  </div>
+
+  <main class="page">
+    <!-- 首屏 -->
+    <section class="hero" id="drawArea">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          龙宝扭蛋机 · 交互式个人简历
+        </div>
+        <h1>摇一颗，认识我</h1>
+        <p class="hero-sub">
+          每颗扭蛋里，藏着我的一段经历、一项能力或一个小彩蛋。点击扭蛋机手柄或下方按钮，随机抽取第一颗简历扭蛋吧。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="drawBtn">
+            <span class="play-dot">▶</span>
+            摇一摇
+          </button>
+          <button class="btn-secondary" id="viewFullBtn">直接看完整简历</button>
+        </div>
+        <div class="hero-progress-chip">
+          <span>已收集扭蛋</span>
+          <strong id="heroProgress">0 / 9</strong>
+          <span>· 抽完解锁彩蛋</span>
+        </div>
+      </div>
+
+      <div class="machine-stage">
+        <div class="machine-glow"></div>
+        <div class="handle-hint">点击手柄抽取</div>
+        <div class="machine-frame" id="machineFrame" role="button" tabindex="0" aria-label="点击扭蛋机抽取扭蛋">
+          <!-- P1 扭蛋机 -->
+          <img
+            src="./assets/p1-machine.png"
+            alt="龙宝粉彩扭蛋机"
+            onerror="this.closest('.machine-frame').classList.add('is-fallback');"
+          />
+          <!-- 兜底 SVG 扭蛋机 -->
+          <svg class="machine-fallback" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#dff3d4" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <rect x="86" y="230" width="228" height="150" rx="28" fill="#f8dfc8" stroke="#5b4334" stroke-width="6"/>
+            <rect x="128" y="286" width="144" height="66" rx="22" fill="#5b4334" opacity=".16"/>
+            <circle cx="200" cy="272" r="28" fill="#ffe27a" stroke="#5b4334" stroke-width="6"/>
+            <circle cx="200" cy="272" r="10" fill="#f7a8b8" stroke="#5b4334" stroke-width="4"/>
+            <circle cx="200" cy="145" r="112" fill="url(#glass)" stroke="#5b4334" stroke-width="6"/>
+            <circle cx="158" cy="148" r="30" fill="#fff5f7" stroke="#5b4334" stroke-width="5"/>
+            <circle cx="244" cy="158" r="34" fill="#e6f5de" stroke="#5b4334" stroke-width="5"/>
+            <circle cx="200" cy="128" r="36" fill="#ffe27a" stroke="#5b4334" stroke-width="5"/>
+            <path d="M168 104 C154 72 182 70 190 94 C196 66 222 68 218 98" fill="#ffe27a" stroke="#5b4334" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="190" cy="132" r="4" fill="#3f2f24"/>
+            <circle cx="210" cy="132" r="4" fill="#3f2f24"/>
+            <ellipse cx="180" cy="144" rx="8" ry="4" fill="#f7a8b8" opacity=".8"/>
+            <ellipse cx="220" cy="144" rx="8" ry="4" fill="#f7a8b8" opacity=".8"/>
+            <path d="M188 276 C188 294 212 294 212 276" fill="none" stroke="#5b4334" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收藏柜 -->
+    <section class="collection-section" id="collectionSection">
+      <div class="cabinet">
+        <div class="cabinet-head">
+          <div class="cabinet-title">
+            <span class="mini-flower">✿</span>
+            我的收藏柜
+          </div>
+          <div class="cabinet-meta">
+            <span>已收集</span>
+            <strong id="cabinetCount">0 / 9</strong>
+            <span>颗扭蛋</span>
+          </div>
+        </div>
+
+        <div class="eggs-grid" id="eggsGrid" aria-label="9颗简历扭蛋收藏柜"></div>
+
+        <div class="cabinet-progress-bar" aria-hidden="true">
+          <div class="cabinet-progress-fill" id="cabinetProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 龙宝提示 + 图表 -->
+    <section class="longbao-panel">
+      <div class="info-card">
+        <h3>龙宝的能力小雷达</h3>
+        <p>把简历里的关键成果做成轻量图表，配合绿黄粉龙宝配色，一眼看到重点。</p>
+        <div class="stats-list">
+          <div class="stat-row">
+            <span>雅思 6.5</span>
+            <div class="stat-track"><div class="stat-fill" style="width:82%"></div></div>
+            <span>6.5</span>
+          </div>
+          <div class="stat-row">
+            <span>普通话二甲</span>
+            <div class="stat-track"><div class="stat-fill" style="width:86%"></div></div>
+            <span>二甲</span>
+          </div>
+          <div class="stat-row">
+            <span>计算机二级</span>
+            <div class="stat-track"><div class="stat-fill" style="width:78%"></div></div>
+            <span>已过</span>
+          </div>
+          <div class="stat-row">
+            <span>NCDA 省二</span>
+            <div class="stat-track"><div class="stat-fill" style="width:92%"></div></div>
+            <span>省级</span>
+          </div>
+          <div class="stat-row">
+            <span>小红书爆款</span>
+            <div class="stat-track"><div class="stat-fill" style="width:95%"></div></div>
+            <span>5万+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card longbao-side">
+        <img
+          class="longbao-img"
+          src="./assets/p4-longbao.png"
+          alt="龙宝捧奖杯"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+        />
+        <svg style="display:none;width:150px;height:150px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="42" cy="86" r="24" fill="#f7a8b8" stroke="#3f2f24" stroke-width="6"/>
+          <circle cx="158" cy="86" r="24" fill="#f7a8b8" stroke="#3f2f24" stroke-width="6"/>
+          <path d="M58 80 C54 36 78 44 84 62 C92 34 118 36 120 62 C130 42 150 44 146 84 C164 112 148 146 126 154 C116 170 84 170 74 154 C52 146 40 114 58 80Z" fill="#b9e3a8" stroke="#3f2f24" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M78 58 C74 30 92 36 94 52 C100 26 120 30 116 58" fill="#ffe27a" stroke="#3f2f24" stroke-width="6" stroke-linejoin="round"/>
+          <ellipse cx="100" cy="112" rx="42" ry="34" fill="#ffe27a" stroke="#3f2f24" stroke-width="6"/>
+          <path d="M86 112 Q92 104 98 112 M108 112 Q114 104 120 112" fill="none" stroke="#3f2f24" stroke-width="5" stroke-linecap="round"/>
+          <path d="M100 118 L94 126 L102 128" fill="none" stroke="#3f2f24" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="76" cy="122" rx="10" ry="6" fill="#f7a8b8"/>
+          <ellipse cx="124" cy="122" rx="10" ry="6" fill="#f7a8b8"/>
+          <path d="M84 152 L84 176 H116 V152" fill="#ffe27a" stroke="#3f2f24" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M70 164 C70 184 130 184 130 164" fill="none" stroke="#3f2f24" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h3 style="margin:0 0 4px;">龙宝为你加油</h3>
+          <p>点一下扭蛋机，抽出一颗属于你的简历记忆吧。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 掉落扭蛋层 -->
+  <div class="drop-layer" id="dropLayer" aria-hidden="true">
+    <div class="dropping-egg" id="droppingEgg">🐲</div>
+  </div>
+
+  <!-- 简历卡片弹窗 -->
+  <div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-top-strip"></div>
+      <div class="modal-inner" id="modalInner"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       1. 基础数据：严格按李苑华简历 + 已确认规则
+       - 课程内容已删
+       - 第3球加入 NCDA 省级二等奖
+       - 4568球面标题保持：实践实习①②③、个人爱好
+       - 实习/校园经历默认折叠，点击逐个展开
+    ========================================================= */
+    const RESUME_BALLS = [
+      {
+        id: "profile",
+        slotTitle: "个人名片",
+        cardTitle: "个人名片",
+        cardSubtitle: "李苑华 · 广东海洋大学",
+        sprite: [2, 0], // P2 第3行第1列：学士帽
+        fallbackIcon: "🎓",
+        type: "profile"
+      },
+      {
+        id: "education",
+        slotTitle: "教育背景",
+        cardTitle: "教育背景",
+        cardSubtitle: "广东海洋大学 · 网络与新媒体主修 / 法学辅修",
+        sprite: [1, 2], // 看书
+        fallbackIcon: "📖",
+        type: "education"
+      },
+      {
+        id: "skills",
+        slotTitle: "能力与奖项",
+        cardTitle: "能力与奖项",
+        cardSubtitle: "证书 · 语言 · 奖学金 · NCDA 省级二等奖",
+        sprite: [0, 0], // 奖杯
+        fallbackIcon: "🏆",
+        type: "skills"
+      },
+      {
+        id: "intern1",
+        slotTitle: "实践实习①",
+        cardTitle: "江门市五邑中医院 · 科教新媒体",
+        cardSubtitle: "2024.07 - 2024.09",
+        sprite: [1, 0], // 贝雷帽+画板
+        fallbackIcon: "🎬",
+        type: "intern",
+        keyword: "科普短视频 / 医院宣传片 / 全流程制作 / 视频号传播",
+        highlight: "独立剪辑拍摄的短视频在医院视频号发布后，播放量与点赞量突破同类视频。",
+        details: [
+          {
+            title: "视频内容生产",
+            points: [
+              "独立负责科普短视频、医院宣传片的全流程制作，从前期脚本撰写、场景规划、拍摄执行，到后期剪辑与包装，运用 PS 等工具优化视觉效果。",
+              "其中，独立剪辑拍摄的短视频在医院视频号发布后，播放量与点赞量突破医院的同类视频，有效提升了医院健康科普内容的传播力与影响力。"
+            ]
+          },
+          {
+            title: "活动会议支持",
+            points: [
+              "参与院内各类会议活动的拍摄记录，熟练运用单反相机，掌握室内外不同场景的拍摄技巧。"
+            ]
+          },
+          {
+            title: "全流程能力提升",
+            points: [
+              "深度参与视频项目的策划与协调，熟悉从需求分析到内容落地的完整链路；通过实践掌握多种剪辑风格，能根据不同宣传目标灵活调整内容呈现形式，有效提升了内容策划与视觉表达能力。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "intern2",
+        slotTitle: "实践实习②",
+        cardTitle: "中山市第二人民法院 · 法官助理",
+        cardSubtitle: "2025.01 - 2025.02",
+        sprite: [0, 2], // 卷轴
+        fallbackIcon: "⚖️",
+        type: "intern",
+        keyword: "民事案件档案 / 卷宗归档 / 判决书校对 / 案卷流转",
+        highlight: "熟悉民事案件立案、文书制作、归档整套基础办案工作规范。",
+        details: [
+          {
+            title: "卷宗整理与归档",
+            points: [
+              "整理各类民事案件档案，按标准完成卷宗分类、排序、装订与归档，保证案卷存放规整有序。"
+            ]
+          },
+          {
+            title: "判决书校对",
+            points: [
+              "逐份校对判决书，核对案件事实、法条引用、文字表述与排版格式，及时修正各类疏漏。"
+            ]
+          },
+          {
+            title: "案卷流转跟进",
+            points: [
+              "跟进案卷流转全流程，熟悉民事案件立案、文书制作、归档整套基础办案工作规范。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "intern3",
+        slotTitle: "实践实习③",
+        cardTitle: "百度 · 市场营销",
+        cardSubtitle: "2026.01 - 2026.03",
+        sprite: [0, 1], // 笔记本电脑
+        fallbackIcon: "💻",
+        type: "intern",
+        keyword: "广告投放 / 数据反馈 / 流量数据 / AI 商业化破局",
+        highlight: "输出 AI 商业化对比与破局策略，支撑营销闭环落地。",
+        details: [
+          {
+            title: "广告投放与优化",
+            points: [
+              "负责多平台广告投放全流程，搭建并优化投放计划，跟踪数据反馈调整策略，提升广告转化效率。"
+            ]
+          },
+          {
+            title: "行业与用户洞察",
+            points: [
+              "跟踪互联网行业动态与用户行为，挖掘流量数据，优化推广方案，精准匹配目标用户需求。"
+            ]
+          },
+          {
+            title: "项目协同与客户维护",
+            points: [
+              "协同内部团队推进营销项目落地，维护客户账户，挖掘业务增长机会，保障项目高效执行。"
+            ]
+          },
+          {
+            title: "营销链路分析与策略",
+            points: [
+              "完成营销链路痛点深度分析，输出 AI 商业化对比与破局策略，支撑营销闭环落地。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "campus",
+        slotTitle: "校园经历",
+        cardTitle: "校园经历",
+        cardSubtitle: "文传院青年易班 · 校易班",
+        sprite: [1, 1], // 背包
+        fallbackIcon: "🎒",
+        type: "campus",
+        groups: [
+          {
+            org: "文传院青年易班",
+            role: "干事",
+            time: "2023.11 - 2025.11",
+            points: [
+              "每学期组织策划中华传统文化竞赛，负责协助与物资准备。",
+              "负责易班的今日头条发布。"
+            ]
+          },
+          {
+            org: "校易班",
+            role: "干事",
+            time: "2023.11 - 2025.11",
+            points: [
+              "统筹排班管理：负责校易班日常值班表的制作与人员调度，结合成员时间与岗位需求进行合理排班。",
+              "数据收集与分析：定期收集各院易班的运营数据与评分，整理成清晰的报表，为优化方向等提供数据支撑。",
+              "活动策划与执行：深度参与校易班各类品牌活动的策划与落地，从前期方案构思、资源协调到现场执行。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "hobby",
+        slotTitle: "个人爱好",
+        cardTitle: "电竞与小红书内容创作",
+        cardSubtitle: "KPL / PEL · 二创笔记 · 爆款内容",
+        sprite: [2, 1], // 相机
+        fallbackIcon: "📷",
+        type: "hobby"
+      },
+      {
+        id: "easter",
+        slotTitle: "彩蛋球",
+        cardTitle: "彩蛋球 · 完整简历入口",
+        cardSubtitle: "解锁全部内容、复制联系方式、打印/保存 PDF",
+        sprite: [2, 2], // 月亮睡觉
+        fallbackIcon: "🌙",
+        type: "easter"
+      }
+    ];
+
+    const state = {
+      collected: new Set(),
+      isDrawing: false,
+      currentBallId: null
+    };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+    const eggsGrid = $("#eggsGrid");
+    const heroProgress = $("#heroProgress");
+    const cabinetCount = $("#cabinetCount");
+    const cabinetProgressFill = $("#cabinetProgressFill");
+    const cardModal = $("#cardModal");
+    const modalInner = $("#modalInner");
+    const dropLayer = $("#dropLayer");
+    const droppingEgg = $("#droppingEgg");
+    const machineFrame = $("#machineFrame");
+    const toastEl = $("#toast");
+
+    /* =========================================================
+       2. 工具：Toast / 精灵图位置 / 复制
+    ========================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function spriteStyle(row, col) {
+      // 3x3 网格：col 0/1/2 -> 0%/50%/100%; row 0/1/2 -> 0%/50%/100%
+      return `background-position: ${col * 50}% ${row * 50}%;`;
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`已复制${label}：${text}`);
+      } catch (e) {
+        // 兜底
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(`已复制${label}：${text}`);
+      }
+    }
+
+    /* =========================================================
+       3. 渲染收藏柜
+    ========================================================= */
+    function renderCabinet() {
+      eggsGrid.innerHTML = RESUME_BALLS.map((ball) => {
+        const isCollected = state.collected.has(ball.id);
+        const [row, col] = ball.sprite;
+        return `
+          <button
+            class="slot ${isCollected ? "collected" : ""}"
+            data-ball-id="${ball.id}"
+            aria-label="${ball.slotTitle}${isCollected ? "，已解锁" : "，待抽取"}"
+            title="${isCollected ? "点击回看" : "先去摇一摇抽取"}"
+          >
+            <span class="slot-egg">
+              <span class="sprite" style="${spriteStyle(row, col)}"></span>
+              <span class="slot-fallback">${ball.fallbackIcon}</span>
+              <span class="slot-lock">${isCollected ? "✓" : "🔒"}</span>
+            </span>
+            <span class="slot-label">${ball.slotTitle}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 检测 P2 精灵图是否可用，不可用则 fallback
+      const testImg = new Image();
+      testImg.onload = () => {
+        $$(".slot-egg", eggsGrid).forEach(el => el.classList.remove("is-fallback"));
+      };
+      testImg.onerror = () => {
+        $$(".slot-egg", eggsGrid).forEach(el => el.classList.add("is-fallback"));
+      };
+      testImg.src = "./assets/p2-eggs.png";
+
+      // 绑定点击
+      $$(".slot", eggsGrid).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.ballId;
+          if (state.collected.has(id)) {
+            openBallModal(id);
+          } else {
+            showToast("这颗扭蛋还没抽到，先去摇一摇吧～");
+            machineFrame.classList.remove("shaking");
+            void machineFrame.offsetWidth;
+            machineFrame.classList.add("shaking");
+          }
+        });
+      });
+
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = state.collected.size;
+      const total = RESUME_BALLS.length;
+      heroProgress.textContent = `${count} / ${total}`;
+      cabinetCount.textContent = `${count} / ${total}`;
+      cabinetProgressFill.style.width = `${(count / total) * 100}%`;
+    }
+
+    /* =========================================================
+       4. 抽奖逻辑
+    ========================================================= */
+    function drawRandomBall() {
+      if (state.isDrawing) return;
+      const remaining = RESUME_BALLS.filter(b => !state.collected.has(b.id));
+      if (remaining.length === 0) {
+        showToast("9颗扭蛋都集齐啦！已为你打开完整简历 ✨");
+        openFullResumeModal();
+        return;
+      }
+
+      state.isDrawing = true;
+      const picked = remaining[Math.floor(Math.random() * remaining.length)];
+
+      // 机器抖动
+      machineFrame.classList.remove("shaking");
+      void machineFrame.offsetWidth;
+      machineFrame.classList.add("shaking");
+
+      // 掉蛋动画
+      setTimeout(() => {
+        droppingEgg.textContent = picked.fallbackIcon || "🐲";
+        dropLayer.classList.add("active");
+      }, 520);
+
+      setTimeout(() => {
+        dropLayer.classList.remove("active");
+        state.collected.add(picked.id);
+        renderCabinet();
+        openBallModal(picked.id);
+        state.isDrawing = false;
+
+        if (state.collected.size === RESUME_BALLS.length) {
+          setTimeout(() => {
+            showToast("恭喜！9颗扭蛋全部集齐，彩蛋解锁 🎉");
+          }, 600);
+        }
+      }, 1380);
+    }
+
+    /* =========================================================
+       5. 弹窗卡片渲染
+    ========================================================= */
+    function getBallById(id) {
+      return RESUME_BALLS.find(b => b.id === id);
+    }
+
+    function openBallModal(id) {
+      const ball = getBallById(id);
+      if (!ball) return;
+      state.currentBallId = id;
+
+      const [row, col] = ball.sprite;
+      let bodyHTML = "";
+
+      if (ball.type === "profile") {
+        bodyHTML = renderProfile();
+      } else if (ball.type === "education") {
+        bodyHTML = renderEducation();
+      } else if (ball.type === "skills") {
+        bodyHTML = renderSkills();
+      } else if (ball.type === "intern") {
+        bodyHTML = renderIntern(ball);
+      } else if (ball.type === "campus") {
+        bodyHTML = renderCampus(ball);
+      } else if (ball.type === "hobby") {
+        bodyHTML = renderHobby();
+      } else if (ball.type === "easter") {
+        bodyHTML = renderEaster();
+      }
+
+      modalInner.innerHTML = `
+        <button class="modal-close" data-close-modal aria-label="关闭">×</button>
+        <div class="card-hero">
+          <div class="card-egg-mini" id="modalEggMini">
+            <span class="sprite" style="${spriteStyle(row, col)}"></span>
+            <span class="slot-fallback">${ball.fallbackIcon}</span>
+          </div>
+          <div class="card-title-wrap">
+            <span class="card-kicker">${ball.slotTitle}</span>
+            <h2 class="card-title" id="modalTitle">${ball.cardTitle}</h2>
+            <p class="card-subtitle">${ball.cardSubtitle || ""}</p>
+          </div>
+        </div>
+        ${bodyHTML}
+      `;
+
+      // 检测 P2 图并切换 mini 蛋 fallback
+      const testImg = new Image();
+      testImg.onload = () => $("#modalEggMini")?.classList.remove("is-fallback");
+      testImg.onerror = () => $("#modalEggMini")?.classList.add("is-fallback");
+      testImg.src = "./assets/p2-eggs.png";
+
+      bindModalEvents();
+      cardModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderProfile() {
+      return `
+        <div class="resume-block">
+          <div class="profile-grid">
+            <div class="profile-photo" id="profilePhotoWrap">
+              <img
+                src="./assets/p5-avatar.jpg"
+                alt="李苑华证件照"
+                onerror="this.closest('.profile-photo').classList.add('is-fallback');this.remove();"
+              />
+            </div>
+            <div>
+              <h3 class="profile-name">李苑华</h3>
+              <div class="profile-tags">
+                <span class="pill pink">女 · 21岁</span>
+                <span class="pill green">广东中山</span>
+                <span class="pill yellow">广东海洋大学</span>
+                <span class="pill">网络与新媒体主修 / 法学辅修</span>
+              </div>
+              <div class="profile-contact">
+                <button class="contact-btn" data-copy="18807602385" data-label="电话">
+                  <span>📞 18807602385</span>
+                  <span class="copy-hint">点击复制</span>
+                </button>
+                <button class="contact-btn" data-copy="18807602385@163.com" data-label="邮箱">
+                  <span>✉️ 18807602385@163.com</span>
+                  <span class="copy-hint">点击复制</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEducation() {
+      return `
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>教育经历</h4>
+          <div class="edu-timeline">
+            <div class="edu-item">
+              <div class="meta-line">
+                <span class="pill green">2023.9 - 2027.7</span>
+                <span class="pill">本科</span>
+              </div>
+              <div style="font-weight:900;font-size:16px;color:var(--ink);">广东海洋大学 · 网络与新媒体（主修）</div>
+            </div>
+            <div class="edu-item">
+              <div class="meta-line">
+                <span class="pill pink">2024.9 - 2026.7</span>
+                <span class="pill">辅修</span>
+              </div>
+              <div style="font-weight:900;font-size:16px;color:var(--ink);">广东海洋大学 · 法学（辅修）</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;font-size:13px;color:var(--ink-soft);">* 已按你的要求删去课程列表，保留学校、专业与时间线。</p>
+        </div>
+      `;
+    }
+
+    function renderSkills() {
+      return `
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>证书与语言</h4>
+          <div class="meta-line">
+            <span class="pill green">计算机二级证书</span>
+            <span class="pill yellow">普通话二甲</span>
+            <span class="pill pink">雅思 6.5</span>
+          </div>
+        </div>
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>获奖情况</h4>
+          <div class="award-grid">
+            <div class="award-item">
+              <span class="medal">🎖️</span>
+              <span>校级奖学金（2024.9）</span>
+            </div>
+            <div class="award-item">
+              <span class="medal">🏆</span>
+              <span>第十四届未来设计师·全国高校数字艺术设计大赛（NCDA）省级二等奖</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIntern(ball) {
+      return `
+        <div class="resume-block">
+          <div class="meta-line">
+            <span class="pill green">${ball.cardSubtitle}</span>
+            <span class="pill pink">${ball.slotTitle}</span>
+          </div>
+          <div style="font-weight:900;font-size:17px;color:var(--ink);margin-bottom:6px;">${ball.cardTitle}</div>
+          <p style="margin:0 0 6px;"><strong>关键词：</strong>${ball.keyword}</p>
+          <p style="margin:0;"><strong>亮点：</strong>${ball.highlight}</p>
+
+          <button class="fold-toggle" data-fold-toggle aria-expanded="false">
+            <span>展开实习内容</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="fold-body">
+            <div class="fold-body-inner">
+              <div class="fold-content">
+                ${ball.details.map((d, idx) => `
+                  <div class="resume-block" style="margin-top:10px;">
+                    <h4><span class="dot-tag"></span>${d.title}</h4>
+                    <ul>
+                      ${d.points.map(p => `<li>${p}</li>`).join("")}
+                    </ul>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCampus(ball) {
+      return ball.groups.map((g, i) => `
+        <div class="resume-block">
+          <div class="meta-line">
+            <span class="pill green">${g.time}</span>
+            <span class="pill pink">${ball.slotTitle}</span>
+          </div>
+          <div style="font-weight:900;font-size:17px;color:var(--ink);">${g.org} · ${g.role}</div>
+
+          <button class="fold-toggle" data-fold-toggle aria-expanded="false">
+            <span>展开校园经历详情</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="fold-body">
+            <div class="fold-body-inner">
+              <div class="fold-content">
+                <ul>
+                  ${g.points.map(p => `<li>${p}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderHobby() {
+      return `
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>电竞与新媒体内容创作</h4>
+          <p>热爱观看 KPL、PEL 等电竞赛事，对新媒体运营领域充满热情，有运营自己的个人小红书账号，聚焦 KPL 电竞选手二创内容。</p>
+          <div class="hobby-stats">
+            <div class="hobby-stat">
+              <strong>15</strong>
+              <span>条公开笔记</span>
+            </div>
+            <div class="hobby-stat">
+              <strong>5万+</strong>
+              <span>单条最高播放</span>
+            </div>
+            <div class="hobby-stat">
+              <strong>3千+</strong>
+              <span>单条最高点赞</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEaster() {
+      return `
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>彩蛋已解锁</h4>
+          <p>你可以直接查看完整简历、复制联系方式，或把当前页面打印/保存为 PDF。</p>
+          <div class="full-resume-actions">
+            <button class="primary" data-open-full>查看完整简历</button>
+            <button data-copy="18807602385@163.com" data-label="邮箱">复制邮箱</button>
+            <button data-copy="18807602385" data-label="电话">复制电话</button>
+            <button data-print>打印 / 保存 PDF</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindModalEvents() {
+      // 关闭
+      $("[data-close-modal]", modalInner)?.addEventListener("click", closeModal);
+
+      // 复制
+      $$("[data-copy]", modalInner).forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyText(btn.dataset.copy, btn.dataset.label || "内容");
+        });
+      });
+
+      // 折叠展开（逐个点击）
+      $$("[data-fold-toggle]", modalInner).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          const label = $("span", btn);
+          if (label) {
+            label.textContent = !expanded
+              ? (btn.closest(".resume-block")?.querySelector("h4")?.textContent?.includes("校园") || modalInner.textContent.includes("文传院青年易班")
+                  ? "收起校园经历"
+                  : "收起实习内容")
+              : (modalInner.textContent.includes("文传院青年易班") ? "展开校园经历详情" : "展开实习内容");
+          }
+          const body = btn.nextElementSibling;
+          if (body) body.classList.toggle("open", !expanded);
+        });
+      });
+
+      // 打开完整简历
+      $("[data-open-full]", modalInner)?.addEventListener("click", () => {
+        openFullResumeModal();
+      });
+
+      // 打印
+      $("[data-print]", modalInner)?.addEventListener("click", () => {
+        window.print();
+      });
+    }
+
+    function closeModal() {
+      cardModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    /* =========================================================
+       6. 完整简历弹窗
+    ========================================================= */
+    function openFullResumeModal() {
+      state.currentBallId = "full";
+
+      modalInner.innerHTML = `
+        <button class="modal-close" data-close-modal aria-label="关闭">×</button>
+        <div class="card-hero">
+          <div class="card-egg-mini">
+            <span class="slot-fallback">🐲</span>
+          </div>
+          <div class="card-title-wrap">
+            <span class="card-kicker">完整简历</span>
+            <h2 class="card-title" id="modalTitle">李苑华 · 个人简历</h2>
+            <p class="card-subtitle">女 · 21岁 · 广东中山 · 18807602385 · 18807602385@163.com</p>
+          </div>
+        </div>
+
+        <div class="full-resume-actions">
+          <button class="primary" data-copy="18807602385@163.com" data-label="邮箱">复制邮箱</button>
+          <button data-copy="18807602385" data-label="电话">复制电话</button>
+          <button data-print>打印 / 保存 PDF</button>
+        </div>
+
+        ${renderProfile()}
+        ${renderEducation()}
+        ${renderSkills()}
+
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>实践实习</h4>
+          ${["intern1", "intern2", "intern3"].map(id => {
+            const b = getBallById(id);
+            return `
+              <div style="margin-top:12px;padding-top:12px;border-top:1.5px dashed rgba(91,67,52,.18);">
+                <div class="meta-line">
+                  <span class="pill green">${b.cardSubtitle}</span>
+                  <span class="pill pink">${b.slotTitle}</span>
+                </div>
+                <div style="font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;">${b.cardTitle}</div>
+                ${b.details.map(d => `
+                  <div style="margin-top:8px;">
+                    <strong style="font-size:14px;color:var(--ink);">${d.title}</strong>
+                    <ul>
+                      ${d.points.map(p => `<li>${p}</li>`).join("")}
+                    </ul>
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="resume-block">
+          <h4><span class="dot-tag"></span>校园经历</h4>
+          ${getBallById("campus").groups.map(g => `
+            <div style="margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(91,67,52,.18);">
+              <div class="meta-line">
+                <span class="pill green">${g.time}</span>
+                <span class="pill pink">${g.role}</span>
+              </div>
+              <div style="font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;">${g.org}</div>
+              <ul>
+                ${g.points.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+
+        ${renderHobby()}
+      `;
+
+      bindModalEvents();
+      cardModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    /* =========================================================
+       7. 全局事件
+    ========================================================= */
+    $("#drawBtn").addEventListener("click", drawRandomBall);
+    machineFrame.addEventListener("click", drawRandomBall);
+    machineFrame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        drawRandomBall();
+      }
+    });
+
+    $("#viewFullBtn").addEventListener("click", openFullResumeModal);
+
+    cardModal.addEventListener("click", (e) => {
+      if (e.target === cardModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && cardModal.classList.contains("open")) closeModal();
+    });
+
+    // 顶部导航
+    $$(".nav-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.nav;
+        $$(".nav-link").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (target === "draw") {
+          $("#drawArea")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (target === "collection") {
+          $("#collectionSection")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (target === "full") {
+          openFullResumeModal();
+        }
+      });
+    });
+
+    $("[data-action='contact']").addEventListener("click", () => {
+      copyText("18807602385@163.com", "邮箱");
+    });
+
+    // 初始化
+    renderCabinet();
+  </script>
+</body>
+</html>
